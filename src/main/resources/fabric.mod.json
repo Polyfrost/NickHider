@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "NickHider",
+  "description": "Hides your nick and other players' names and skins.",
+  "authors": ["Polyfrost"],
+  "license": "GPL-3.0-or-later",
+  "icon": "assets/${mod_id}/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "init": ["org.polyfrost.nickhider.NickHider"]
+  },
+  "mixins": ["mixins.nickhider.json"],
+  "depends": {
+    "java": ">=${java_version}",
+    "minecraft": "${minecraft_version}",
+    "osl-entrypoints": "*",
+    "oneconfig": ">=${oneconfig_version}"
+  }
+}

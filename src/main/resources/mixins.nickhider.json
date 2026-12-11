@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.polyfrost.nickhider.mixins",
+  "compatibilityLevel": "JAVA_${java_version}",
+  "client": [
+    "AbstractClientPlayerMixin",
+    "EntityPlayerSPMixin",
+    "FontRendererMixin",
+    "GuiChatMixin",
+    "GuiNewChatMixin",
+    "GuiScreenBookAccessor",
+    "NetworkPlayerInfoMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
