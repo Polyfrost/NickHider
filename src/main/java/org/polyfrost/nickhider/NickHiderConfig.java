@@ -13,7 +13,7 @@ public class NickHiderConfig extends Config {
     public enum SkinSource { UNCHANGED, DEFAULT, REAL }
 
     @MasterToggle
-    public static boolean enabled = true;
+    public static boolean enabled = false;
 
     @Text(title = "Name Seed", description = "Fake names are generated from this. Friends with the same seed see the same fake names.")
     public static String nameSeed = RandomStringUtils.random(6, true, true);
