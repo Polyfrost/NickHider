@@ -15,33 +15,33 @@ public class NickHiderConfig extends Config {
     @MasterToggle
     public static boolean enabled = false;
 
-    @Text(title = "Name Seed", description = "Fake names are generated from this. Friends with the same seed see the same fake names.")
+    @Text(title = "nickhider.config.name_seed", description = "nickhider.config.name_seed.description")
     public static String nameSeed = RandomStringUtils.random(6, true, true);
 
-    @Switch(title = "Hide My Nick", description = "Show your real name wherever your Hypixel nick appears.", subcategory = "Names")
+    @Switch(title = "nickhider.config.hide_my_nick", description = "nickhider.config.hide_my_nick.description", subcategory = "nickhider.config.subcategory.names")
     public static boolean hideMyNick = true;
 
-    @Switch(title = "Hide Other Players", description = "Replace other players' names with fake ones.", subcategory = "Names")
+    @Switch(title = "nickhider.config.hide_other_players", description = "nickhider.config.hide_other_players.description", subcategory = "nickhider.config.subcategory.names")
     public static boolean hideOtherPlayers = false;
 
-    @Text(title = "Fake Name Prefix", description = "Text placed before every fake name.", subcategory = "Names")
+    @Text(title = "nickhider.config.fake_name_prefix", description = "nickhider.config.fake_name_prefix.description", subcategory = "nickhider.config.subcategory.names")
     public static String fakeNamePrefix = "Player-";
 
-    @Text(title = "Fake Name Suffix", description = "Text placed after every fake name.", subcategory = "Names")
+    @Text(title = "nickhider.config.fake_name_suffix", description = "nickhider.config.fake_name_suffix.description", subcategory = "nickhider.config.subcategory.names")
     public static String fakeNameSuffix = "";
 
-    @Dropdown(title = "My Skin", description = "While nicked, Hypixel gives you a random skin. Real Skin shows your account's skin and cape instead.", subcategory = "Skins", options = {"Unchanged", "Steve/Alex", "Real Skin"})
+    @Dropdown(title = "nickhider.config.my_skin", description = "nickhider.config.my_skin.description", subcategory = "nickhider.config.subcategory.skins", options = {"nickhider.config.skin.option.unchanged", "nickhider.config.skin.option.steve_alex", "nickhider.config.my_skin.option.real_skin"})
     public static SkinSource mySkin = SkinSource.UNCHANGED;
 
-    @Dropdown(title = "Other Players' Skins", description = "Show other players with their own skin, Steve/Alex, or your real skin.", subcategory = "Skins", options = {"Unchanged", "Steve/Alex", "My Real Skin"})
+    @Dropdown(title = "nickhider.config.other_players_skins", description = "nickhider.config.other_players_skins.description", subcategory = "nickhider.config.subcategory.skins", options = {"nickhider.config.skin.option.unchanged", "nickhider.config.skin.option.steve_alex", "nickhider.config.other_players_skins.option.my_real_skin"})
     public static SkinSource otherPlayersSkins = SkinSource.UNCHANGED;
 
-    @Button(title = "Forget Names", description = "Forget every detected nick and fake name.", text = "Forget")
+    @Button(title = "nickhider.config.forget_names", description = "nickhider.config.forget_names.description", text = "nickhider.config.forget_names.text")
     private void forgetNames() {
         NickHider.reset();
     }
 
-    @Button(title = "Refresh Account", description = "Re-read your account name and UUID, e.g. after switching accounts.", text = "Refresh")
+    @Button(title = "nickhider.config.refresh_account", description = "nickhider.config.refresh_account.description", text = "nickhider.config.refresh_account.text")
     private void refreshAccount() {
         NickHider.profile = Minecraft.getMinecraft().getSession().getProfile();
     }
