@@ -51,5 +51,8 @@ public class NickHiderConfig extends Config {
         for (String option : new String[]{"enabled", "nameSeed", "hideMyNick", "hideOtherPlayers", "fakeNamePrefix", "fakeNameSuffix"}) {
             addCallback(option, NickHider::reset);
         }
+        for (String option : new String[]{"nameSeed", "fakeNamePrefix", "fakeNameSuffix"}) {
+            addDependency(option, "hideOtherPlayers");
+        }
     }
 }
