@@ -117,6 +117,7 @@ public class NickHider implements ModInitializer {
     }
 
     private static void profileCheck() {
+        if (!NickHiderConfig.hideMyNick && !NickHiderConfig.hideOtherPlayers) return;
         EntityPlayerSP player = Minecraft.getMinecraft().thePlayer;
         if (player == null || player.sendQueue == null) return;
         for (NetworkPlayerInfo info : player.sendQueue.getPlayerInfoMap()) {
