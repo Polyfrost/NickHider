@@ -3,6 +3,7 @@ package org.polyfrost.nickhider;
 import net.minecraft.client.Minecraft;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.polyfrost.oneconfig.api.config.v1.Config;
+import org.polyfrost.oneconfig.api.config.v1.Tree;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Button;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown;
 import org.polyfrost.oneconfig.api.config.v1.annotations.MasterToggle;
@@ -54,5 +55,10 @@ public class NickHiderConfig extends Config {
         for (String option : new String[]{"nameSeed", "fakeNamePrefix", "fakeNameSuffix"}) {
             addDependency(option, "hideOtherPlayers");
         }
+    }
+
+    @Override
+    protected void onInitialized(Tree tree) {
+        NickHider.reset();
     }
 }

@@ -147,7 +147,7 @@ public class NickHider implements ModInitializer {
             Multithreading.submit(() -> {
                 String username = uuidToName.computeIfAbsent(uuid, NickHider::fetchName);
                 mc.addScheduledTask(() -> {
-                    if (!username.isEmpty()) remap(username, getPseudo(username));
+                    if (!username.isEmpty() && NickHiderConfig.hideOtherPlayers) remap(username, getPseudo(username));
                     chat.printChatMessageWithOptionalDeletion(message, 0);
                 });
             });
