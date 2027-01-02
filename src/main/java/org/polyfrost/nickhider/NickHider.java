@@ -143,6 +143,7 @@ public class NickHider implements ModInitializer {
             if (split.length != 2 || !UUID_PATTERN.matcher(split[1]).matches()) continue;
 
             String uuid = split[1].replace("-", "").toLowerCase(Locale.ROOT);
+            if (profile.getId() != null && uuid.equals(profile.getId().toString().replace("-", ""))) continue;
             Minecraft mc = Minecraft.getMinecraft();
             Multithreading.submit(() -> {
                 String username = uuidToName.computeIfAbsent(uuid, NickHider::fetchName);
