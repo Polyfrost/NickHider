@@ -103,7 +103,7 @@ public class NickHider implements ModInitializer {
     }
 
     private static void bookCheck() {
-        if (!(Minecraft.getMinecraft().currentScreen instanceof GuiScreenBookAccessor book)) return;
+        if (!NickHiderConfig.hideMyNick || !(Minecraft.getMinecraft().currentScreen instanceof GuiScreenBookAccessor book)) return;
         NBTTagList pages = book.getBookPages();
         int page = book.getCurrPage();
         if (pages == null || page >= pages.tagCount()) return;
@@ -123,7 +123,7 @@ public class NickHider implements ModInitializer {
             GameProfile gameProfile = info.getGameProfile();
             String name = gameProfile.getName();
             if (gameProfile.getId() != null && gameProfile.getId().equals(profile.getId())) {
-                if (!name.equalsIgnoreCase(profile.getName())) remap(name, profile.getName());
+                if (NickHiderConfig.hideMyNick && !name.equalsIgnoreCase(profile.getName())) remap(name, profile.getName());
             } else if (NickHiderConfig.hideOtherPlayers && !replacements.containsKey(name.toLowerCase(Locale.ROOT))) {
                 remap(name, getPseudo(name));
             }
@@ -131,7 +131,7 @@ public class NickHider implements ModInitializer {
     }
 
     public static boolean onChat(IChatComponent message, GuiNewChat chat) {
-        if (!active()) return false;
+        if (!active() || !NickHiderConfig.hideOtherPlayers) return false;
         for (IChatComponent component : message.getSiblings()) {
             if (!(component instanceof ChatComponentText)) continue;
             ChatStyle style = component.getChatStyle();
@@ -208,7 +208,7 @@ public class NickHider implements ModInitializer {
     }
 
     public static String apply(String input) {
-        if (input == null || replacements.isEmpty() || !NickHiderConfig.enabled || !NickHiderConfig.hideMyNick) return input;
+        if (input == null || replacements.isEmpty() || !NickHiderConfig.enabled) return input;
         String cached = cache.get(input);
         if (cached != null) return cached;
         if (anyName == null) rebuildPatterns();
@@ -219,13 +219,13 @@ public class NickHider implements ModInitializer {
     }
 
     public static String out(String chat) {
-        if (!NickHiderConfig.enabled || !NickHiderConfig.hideMyNick || replacements.isEmpty()) return chat;
+        if (!NickHiderConfig.enabled || replacements.isEmpty()) return chat;
         if (anyName == null) rebuildPatterns();
         return replace(anyShown, shownToReal, chat);
     }
 
     public static String[] tabComplete(String[] in, String soFar) {
-        if (!NickHiderConfig.enabled || !NickHiderConfig.hideMyNick) return in;
+        if (!NickHiderConfig.enabled || replacements.isEmpty()) return in;
         for (int i = 0; i < in.length; i++) {
             in[i] = apply(in[i]);
         }
